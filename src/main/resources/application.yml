@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: rikkeipay-assistant
+  ai:
+    chat:
+      observations:
+        log-prompt: false
+        log-completion: false
+management:
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLING_PROBABILITY:0.1}
+otel:
+  exporter:
+    otlp:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT}
+      headers: ${OTEL_EXPORTER_OTLP_HEADERS}
+langfuse:
+  base-url: ${LANGFUSE_BASE_URL:https://cloud.langfuse.com}
+  public-key: ${LANGFUSE_PUBLIC_KEY}
+  secret-key: ${LANGFUSE_SECRET_KEY}
+telemetry:
+  pseudonymization-key: ${TELEMETRY_PSEUDONYMIZATION_KEY}
+# Deploy: OTEL_EXPORTER_OTLP_ENDPOINT=${LANGFUSE_BASE_URL}/api/public/otel
+# OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic <base64(pk:sk)>,x-langfuse-ingestion-version=4
